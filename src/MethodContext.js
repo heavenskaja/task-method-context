@@ -8,18 +8,16 @@ import { EventEmitter } from './EventEmitter';
  */
 export const obj = {
     count: 0,
-    // Сохраняем оригинальный обработчик
-    handler: function () {
-        this.count++;
-    },
+    handler: null, // Будем хранить привязанный обработчик
 
     subscribe() {
-        // Подписываемся на событие с сохранённым обработчиком
+        this.handler = () => {
+            this.count++;
+        };
         EventEmitter.on('click', this.handler);
     },
 
     unsubscribe() {
-        // Отписываемся от события с тем же обработчиком
         EventEmitter.off('click', this.handler);
     },
 };
@@ -31,11 +29,11 @@ obj1.first(1, 2, 3);
  */
 export const obj1 = {
     first(...args) {
-        // Вызываем second с аргументами в обратном порядке
-        this.second(...args.reverse());
+        this.second(...args.slice().reverse());
+        // или: this.second(...[...args].reverse());
     },
 
     second(...args) {
-        console.log(args); // Здесь ничего не меняем, это будет просто вывод аргументов
+        console.log(args);
     },
 };
